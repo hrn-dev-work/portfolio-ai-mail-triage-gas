@@ -9,7 +9,13 @@ It is a sample for small shops that spend 30 minutes a day sorting inquiry email
 
 **It never sends email.** Replies stop at a Gmail draft; a person checks and sends them.
 
-<!-- Screenshots: inbox (no labels), processing log sheet, Gmail reply draft (added after a live run) -->
+Inbox (all 20 emails labeled `AI分類/...` and `AI処理済み`; reply drafts for everything except sales pitches):
+
+![Inbox](docs/screenshots/1-inbox.png)
+
+| Processing log (category, urgency, summary, draft, tokens, cost) | Reply draft (never sent) |
+|---|---|
+| ![Processing log](docs/screenshots/2-log.png) | ![Reply draft](docs/screenshots/3-draft.png) |
 
 ## Who it is for
 
