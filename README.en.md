@@ -5,7 +5,7 @@
 ## What it is
 
 Every 5 minutes, this Google Apps Script reads new inquiries in a Gmail inbox, **sorts them into 6 categories with AI (Claude)**, and writes **an urgency level, a 3-line summary, and a reply draft** for each one.
-It is a sample for small shops that spend 30 minutes a day sorting inquiry emails. It is tested on 20 inquiries to a fictional online shop, "〇〇ショップ（架空）".
+It is a sample for small shops that spend 30 minutes a day sorting inquiry emails. On 20 inquiries to a fictional online shop, "〇〇ショップ（架空）", it **sorted 18 of 20 correctly at about 0.04 yen per email** (about 37 yen for 1,000 emails a month; measured in December 2026).
 
 **It never sends email.** Replies stop at a Gmail draft; a person checks and sends them.
 
@@ -56,10 +56,21 @@ The response uses structured outputs (a JSON schema) so the category must come f
 |---|---|
 | Model | Claude Haiku 5.5 (`claude-haiku-5-5`) |
 | Price | $0.10 input / $0.50 output per million tokens (prompts of 100K tokens or less) |
-| Per email (estimate) | About 800 input and 250 output tokens, about 0.03 yen (at 155 yen per dollar) |
-| 1,000 emails a month (estimate) | About 30 yen |
+| Per email (measured) | About 890-990 input and 180-290 output tokens, about 0.04 yen (at 155 yen per dollar) |
+| 20 emails in total (measured) | About 0.73 yen |
+| 1,000 emails a month (estimate) | About 37 yen |
 
 Actual token counts are logged per email, and the menu item "正解率と費用を見る" (show accuracy and cost) totals them. API usage is billed to **the client's own Anthropic account**. Check current prices on [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing).
+
+## Measured results (20 fictional emails)
+
+| Item | Result |
+|---|---|
+| Correct category | 18 / 20 |
+| The 2 misses | "Are you hiring part-time staff?" and "Interview request": expected "その他・要確認" (other - needs review), AI said "営業" (sales pitch) |
+| Cost | About 0.73 yen for 20 emails (about 0.04 yen each) |
+
+Both misses read an offer made to the shop as a sales pitch. In real use, the category names in the settings sheet are adjusted to the shop's own words (for example "営業・売り込み"). Even when a category is wrong, the reply is only a draft that a person checks before sending.
 
 ## Safety measures
 
