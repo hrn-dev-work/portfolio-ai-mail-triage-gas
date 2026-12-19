@@ -279,6 +279,10 @@ function getOrCreateSheet_(ss, name, header) {
   sheet = ss.insertSheet(name);
   sheet.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  // 要約や下書きで行が縦に伸びないよう、折り返さずに切り詰める（中身はセルを選ぶと見える）
+  sheet
+    .getRange(1, 1, sheet.getMaxRows(), header.length)
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
   return sheet;
 }
 
