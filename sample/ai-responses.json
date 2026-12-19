@@ -1,0 +1,53 @@
+{
+  "ok": {
+    "id": "msg_sample_01",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-haiku-5-5",
+    "stop_reason": "end_turn",
+    "content": [
+      { "type": "thinking", "thinking": "", "signature": "sample-signature" },
+      {
+        "type": "text",
+        "text": "{\"category\":\"返品・交換\",\"urgency\":\"中\",\"summary\":\"届いたエプロンがMサイズで小さい\\nLサイズへの交換を希望\\n交換の送料を知りたい\",\"draft\":\"田中さま\\n\\nお問い合わせありがとうございます。\\nLサイズへの交換を承ります。\\n\\n〇〇ショップ（架空） カスタマーサポート\"}"
+      }
+    ],
+    "usage": { "input_tokens": 812, "output_tokens": 236 }
+  },
+  "fencedJson": {
+    "stop_reason": "end_turn",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\"category\":\"注文\",\"urgency\":\"低\",\"summary\":\"発送予定日の確認\",\"draft\":\"山田さま\"}\n```"
+      }
+    ],
+    "usage": { "input_tokens": 700, "output_tokens": 80 }
+  },
+  "notJson": {
+    "stop_reason": "end_turn",
+    "content": [{ "type": "text", "text": "カテゴリは注文です。" }],
+    "usage": { "input_tokens": 700, "output_tokens": 12 }
+  },
+  "unknownCategory": {
+    "stop_reason": "end_turn",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"category\":\"見積もり\",\"urgency\":\"中\",\"summary\":\"30枚の見積もり依頼\",\"draft\":\"鈴木さま\"}"
+      }
+    ],
+    "usage": { "input_tokens": 760, "output_tokens": 60 }
+  },
+  "refusal": {
+    "stop_reason": "refusal",
+    "stop_details": { "type": "refusal", "category": null, "explanation": "" },
+    "content": [],
+    "usage": { "input_tokens": 700, "output_tokens": 0 }
+  },
+  "maxTokens": {
+    "stop_reason": "max_tokens",
+    "content": [{ "type": "thinking", "thinking": "", "signature": "sample-signature" }],
+    "usage": { "input_tokens": 700, "output_tokens": 2000 }
+  }
+}
