@@ -97,20 +97,21 @@ npm test
 
 1. In a test Gmail account, create a new Google Sheet
 2. Open "Extensions" → "Apps Script", and paste `src/Logic.gs`, `src/Main.gs`, and `src/SampleData.gs` as files with the same names. Replace `appsscript.json` too (turn on "Show appsscript.json manifest file in editor" in Project Settings)
-3. Reload the sheet; a menu "AI仕分け" (AI sorting) appears
+3. In the editor, click "+" next to "Services" and add "Gmail API" (keep the ID `Gmail`; it is used to insert the sample emails)
+4. Reload the sheet; a menu "AI仕分け" (AI sorting) appears
 
 **Configure the API key**
 
-4. Create an API key in the [Anthropic Console](https://platform.claude.com/) (in the client's account)
-5. In Apps Script, "Project Settings" → "Script properties", add `ANTHROPIC_API_KEY` with the key as its value. Never put the key in chat, code, or sheets
+5. Create an API key in the [Anthropic Console](https://platform.claude.com/) (in the client's account)
+6. In Apps Script, "Project Settings" → "Script properties", add `ANTHROPIC_API_KEY` with the key as its value. Never put the key in chat, code, or sheets
 
 **Run**
 
-6. "AI仕分け" → "① 設定シートと処理ログを作る" (create the settings and log sheets; authorization is requested the first time)
-7. "AI仕分け" → "② 架空メール20通を受信箱に入れる" (insert 20 fictional emails directly into your own inbox; nothing is sent)
-8. "AI仕分け" → "今すぐ受信箱を仕分ける" (sort the inbox now), twice (10 emails per run)
-9. Check the Gmail labels and drafts and the log sheet. "正解率と費用を見る" shows accuracy on the 20 emails and cost per email
-10. To run automatically, "③ 5分ごとの自動実行を始める" (start every 5 minutes). To stop, "自動実行を止める"
+7. "AI仕分け" → "① 設定シートと処理ログを作る" (create the settings and log sheets; authorization is requested the first time)
+8. "AI仕分け" → "② 架空メール20通を受信箱に入れる" (insert 20 fictional emails directly into your own inbox; nothing is sent)
+9. "AI仕分け" → "今すぐ受信箱を仕分ける" (sort the inbox now), twice (10 emails per run)
+10. Check the Gmail labels and drafts and the log sheet. "正解率と費用を見る" shows accuracy on the 20 emails and cost per email
+11. To run automatically, "③ 5分ごとの自動実行を始める" (start every 5 minutes). To stop, "自動実行を止める"
 
 **Tests**
 
